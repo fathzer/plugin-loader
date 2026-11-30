@@ -15,6 +15,12 @@ import com.fathzer.plugin.loader.ClassNameBuilder;
  * @param <T> The context's class
  */
 public abstract class AbstractServiceClassNameBuilder<T> implements ClassNameBuilder<T> {
+	/** Constructor.
+	 */
+	protected AbstractServiceClassNameBuilder() {
+		super();
+	}
+
 	/** Gets the service definition file path for a service class.
 	 * @param serviceClass The service to search
 	 * @return a String
