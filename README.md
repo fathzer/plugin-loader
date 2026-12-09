@@ -80,6 +80,21 @@ An usual need is to load all plugins in a local directory.
 *com.fathzer.loader.utils.FileUtils.getJarFiles* method allows you to search for jar files in a directory.  
 You have then to iterate over the returned files.
 
+### Plugins that have dependencies: plugin folders
+
+A plugin often needs other libraries. *com.fathzer.plugin.loader.jar.FolderPluginLoader* loads a **folder** as a single plugin: all its jar files (the plugin and its dependencies) are loaded by the same class loader, so they see each other.
+
+```java
+final PluginLoader<Path> loader = new FolderPluginLoader(MyApp.class.getClassLoader());
+final List<AppPlugin> plugins = loader.getPlugins(Paths.get("plugins/myplugin"), AppPlugin.class);
+```
+
+- The parent class loader is the one of the application (the system class loader if you do not give one): the plugin can use the classes of the application, and they win over the classes of the folder. A plugin does not need to ship the libraries that the application already has.
+- Two folders have two different class loaders: their plugins do not see each other and can use different versions of the same library.
+- The jar files are read in alphabetical order (the first one wins if two jar files have the same class). The ones of the sub folders are ignored.
+- A jar file that can't be read makes *getPlugins* throw an *IOException* that tells which one.
+- *JarPluginLoader* has the same *parent* parameter, for the plugins that are a single jar.
+
 ## How to load plugins from ClassLoader
 JarPluginLoader is not the only way to load plugins. *com.fathzer.plugin.loader.PluginLoader* is an abstract class that can have multiple implementations.  
 Another classical implementation provided by this library is *ClassLoaderPluginLoader*.  
