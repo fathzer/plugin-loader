@@ -8,7 +8,7 @@
 		<version>1.1.2</version>
 	</parent>
 	<artifactId>plugin-loader</artifactId>
-	<version>0.0.3</version>
+	<version>0.0.4</version>
 
 	<name>plugin-loader</name>
 	<description>A java plugin loader.</description>
