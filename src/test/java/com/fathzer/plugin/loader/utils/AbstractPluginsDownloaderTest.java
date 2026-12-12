@@ -258,6 +258,8 @@ class AbstractPluginsDownloaderTest {
 	}
 
 	private void clearRequests() throws InterruptedException {
-		do {} while(server.takeRequest(100, TimeUnit.MILLISECONDS)!=null);
+		do {
+			// Intentionally empty: drains the recorded requests until none arrives within the timeout
+		} while(server.takeRequest(100, TimeUnit.MILLISECONDS)!=null);
 	}
 }
