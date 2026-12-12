@@ -22,5 +22,7 @@ public interface InstanceBuilder {
 	 * @return A new instance of aClass.
 	 * @throws Exception If something went wrong
 	 */
+	// Choix délibéré : point d'extension public, les implémentations doivent pouvoir lever n'importe quelle exception.
+	@SuppressWarnings("java:S112")
 	<T> T get(Class<T> aClass) throws Exception;
 }

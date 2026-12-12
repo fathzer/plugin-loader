@@ -11,7 +11,7 @@ import java.util.function.Supplier;
 import org.junit.jupiter.api.Test;
 
 class PluginRegistryTest {
-	private static interface Api extends Supplier<String>{};
+	private static interface Api extends Supplier<String>{}
 
 	private static final class FakePlugin implements Api {
 		private String key;

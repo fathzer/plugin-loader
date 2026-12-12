@@ -12,7 +12,6 @@ import java.net.http.HttpRequest;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
@@ -91,8 +90,9 @@ class AbstractPluginsDownloaderTest {
 		                return new MockResponse().setResponseCode(200).setBody("repositoryKo");
 		            case PLUGINS_JAR_URI_PATH:
 		                return new MockResponse().setResponseCode(200).setBody(FAKE_JAR_FILE_CONTENT);
+		            default:
+		                return new MockResponse().setResponseCode(404);
 		        }
-		        return new MockResponse().setResponseCode(404);
 		    }
 		};
 		server = new MockWebServer();
@@ -115,14 +115,14 @@ class AbstractPluginsDownloaderTest {
 
 	
 	@Test
-	void testUnknownURI(@TempDir Path dir) throws IOException {
+	void testUnknownURI(@TempDir Path dir) {
 		{
 			final AbstractPluginsDownloader downloader = new TestPluginDownloader(server.url("/repositoryKo").uri(), dir);
-			assertThrows (IOException.class, () -> downloader.getURIMap());
+			assertThrows (IOException.class, downloader::getURIMap);
 		}
 
 		final AbstractPluginsDownloader downloader = new TestPluginDownloader(server.url("/repositoryUnknown").uri(), dir);
-		assertThrows (IOException.class, () -> downloader.getURIMap());
+		assertThrows (IOException.class, downloader::getURIMap);
 	}
 	
 	@Test

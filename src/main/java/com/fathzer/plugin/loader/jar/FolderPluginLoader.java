@@ -5,7 +5,6 @@ import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -59,7 +58,7 @@ public class FolderPluginLoader extends PluginLoader<Path> {
 
 	private static List<Path> getJars(Path folder) throws IOException {
 		final List<Path> jars = new ArrayList<>(FileUtils.getJarFiles(folder, 1));
-		Collections.sort(jars);
+		jars.sort(null);
 		return jars;
 	}
 
